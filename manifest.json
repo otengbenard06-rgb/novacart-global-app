@@ -1,0 +1,9 @@
+{
+  "name": "NovaCart Global",
+  "short_name": "NovaCart",
+  "description": "Worldwide Shopping Made Simple",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f6fa",
+  "theme_color": "#101b35"
+}
