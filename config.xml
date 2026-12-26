@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget id="com.novacart.global"
+ version="1.0.0"
+ xmlns="http://www.w3.org/ns/widgets"
+ xmlns:cdv="http://cordova.apache.org/ns/1.0">
+
+    <name>NovaCart Global</name>
+    <description>Worldwide Shopping Made Simple.</description>
+    <author email="support@novacartglobal.com">
+        NovaCart Global
+    </author>
+
+    <content src="index.html" />
+
+    <access origin="*" />
+    <allow-navigation href="*" />
+
+    <preference name="Orientation" value="portrait" />
+    <preference name="AndroidXEnabled" value="true" />
+
+</widget>
