@@ -1,17 +1,16 @@
-name: Build NovaCart Global APK
+name: NovaCart Global Android Build
 
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
-      - name: Checkout
+      - name: Checkout project
         uses: actions/checkout@v4
 
       - name: Set up Java
@@ -25,16 +24,11 @@ jobs:
         with:
           node-version: '20'
 
-            - name: Set up Android SDK
+      - name: Set up Android
         uses: android-actions/setup-android@v4
-  
-  
-    cmdline-tools-version: "latest"
-        uses: 
 
       - name: Install Android SDK
-        run: |
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Install Cordova
         run: npm install -g cordova
@@ -43,10 +37,10 @@ jobs:
         run: |
           cordova create build com.novacart.global "NovaCart Global"
           cp index.html build/www/
-          cp config.xml build/config.xml
           cp manifest.json build/www/
           cp icon.svg build/www/
           cp service-worker.js build/www/
+          cp config.xml build/config.xml
 
       - name: Add Android platform
         run: |
