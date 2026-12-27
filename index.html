@@ -131,7 +131,8 @@ let sourcingList = JSON.parse(
 async function loadProducts(){
  const status = document.getElementById("status");
  const grid = document.getElementById("products-grid");
- const keyword = document.getElementById("search").value.trim();
+ const keyword =
+grid.innerHTML = ""; document.getElementById("search").value.trim();
 
  status.textContent = "Loading CJ products...";
  grid.replaceChildren();
