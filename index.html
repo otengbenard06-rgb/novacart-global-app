@@ -4,311 +4,678 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>NovaCart Global | Worldwide Dropshipping</title>
+<meta name="theme-color" content="#101b35">
+<meta name="description" content="NovaCart Global - Worldwide Shopping Made Simple.">
+<title>NovaCart Global | Worldwide Shopping Made Simple</title>
+
 <style>
+:root {
+  --navy:#101b35;
+  --navy2:#19294a;
+  --gold:#e9ad45;
+  --light:#f5f7fb;
+  --white:#fff;
+  --muted:#748096;
+  --border:#e7eaf0;
+  --green:#16845b;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
-header{background:#101827;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:23px;font-weight:bold;color:#43d6a0}
-.logo span{color:white}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-.hero{background:linear-gradient(120deg,#101827,#164e63);color:white;text-align:center;padding:45px 5%}
-.hero h1{font-size:clamp(28px,6vw,44px)}
-.hero p{line-height:1.6;color:#d3e4ed}
-.container{max-width:1150px;margin:auto;padding:25px 5%}
-.search{display:flex;max-width:600px;margin:20px auto;background:white;border-radius:8px;overflow:hidden}
-.search input{flex:1;min-width:0;padding:14px;border:0;outline:0}
-.search button{background:#20b486;color:white;border:0;padding:0 18px;font-weight:bold}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:15px;margin-top:20px}
-.product{background:white;border:1px solid #e5e9f0;border-radius:12px;padding:12px;overflow:hidden}
-.product img{width:100%;height:155px;object-fit:contain;background:#f5f7fb;border-radius:8px}
-.product h3{font-size:14px;line-height:1.4}
-.product p{font-size:12px;color:#64748b}
-.price{font-size:16px;font-weight:bold;color:#128b68}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:#182238;
+}
+button,input,select{font:inherit}
 button{cursor:pointer}
-.product button,.primary{background:#101827;color:white;border:0;border-radius:7px;padding:12px;width:100%;font-weight:bold}
-.panel{background:white;border:1px solid #e5e9f0;border-radius:12px;padding:20px;margin-top:25px}
-.small{font-size:13px;color:#64748b;line-height:1.5}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.feature{background:white;padding:17px;border:1px solid #e5e9f0;border-radius:10px}
-.notice{background:#eaf8f1;padding:13px;border-radius:8px;color:#176447;font-size:13px;line-height:1.5}
-input,select{font:inherit}
-select{padding:12px;border:1px solid #dce2eb;border-radius:7px;background:white;max-width:100%}
-footer{background:#101827;color:#cbd5e1;padding:30px 6%;margin-top:35px}
-footer p{font-size:13px}
+header{
+  background:var(--navy);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 3px 15px #0002;
+}
+.nav{
+  max-width:1200px;
+  margin:auto;
+  padding:15px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.logo{font-size:22px;font-weight:800;letter-spacing:-.7px}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:18px;align-items:center}
+.nav-links a{
+  color:#e9edf7;
+  text-decoration:none;
+  font-size:13px;
+}
+.nav-links a:hover{color:var(--gold)}
+.menu-btn{
+  display:none;
+  border:0;
+  color:white;
+  background:transparent;
+  font-size:25px;
+}
+.hero{
+  background:linear-gradient(120deg,#101b35,#233b65);
+  color:white;
+  padding:65px 20px;
+}
+.hero-inner{max-width:1100px;margin:auto}
+.eyebrow{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.hero h1{
+  max-width:650px;
+  font-size:clamp(34px,6vw,57px);
+  line-height:1.08;
+  margin:15px 0;
+}
+.hero p{color:#d3dced;line-height:1.7;max-width:560px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{
+  border:0;
+  border-radius:8px;
+  padding:13px 19px;
+  font-weight:bold;
+}
+.btn-gold{background:var(--gold);color:#17223a}
+.btn-outline{background:transparent;border:1px solid #ffffff70;color:white}
+.container{max-width:1200px;margin:auto;padding:35px 18px}
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.section-heading h2{margin:0;font-size:25px;color:var(--navy)}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.search-area{
+  display:flex;
+  gap:9px;
+  margin:20px 0;
+}
+.search-area input{
+  flex:1;
+  min-width:0;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  outline:none;
+}
+.search-area input:focus{border-color:var(--gold)}
+.search-area button{
+  background:var(--navy);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:0 20px;
+}
+.categories{
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:5px 0 15px;
+}
+.category{
+  white-space:nowrap;
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:10px 16px;
+  background:white;
+  color:#35425a;
+  font-size:13px;
+}
+.category.active{background:var(--navy);color:white;border-color:var(--navy)}
+.status{
+  font-size:13px;
+  color:var(--muted);
+  margin:12px 0;
+}
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:17px;
+}
+.product{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  transition:.2s;
+}
+.product:hover{transform:translateY(-3px);box-shadow:0 8px 25px #15244212}
+.product-image{
+  width:100%;
+  height:190px;
+  object-fit:contain;
+  background:#fff;
+  padding:10px;
+  cursor:pointer;
+}
+.product-info{padding:13px}
+.product-name{
+  font-size:14px;
+  line-height:1.45;
+  font-weight:bold;
+  min-height:42px;
+  cursor:pointer;
+}
+.price{font-weight:800;color:var(--navy);margin:10px 0 5px}
+.stock{font-size:11px;color:var(--muted)}
+.add-btn{
+  width:100%;
+  margin-top:12px;
+  padding:11px 8px;
+  border:0;
+  border-radius:7px;
+  background:var(--navy);
+  color:white;
+  font-weight:bold;
+  font-size:12px;
+}
+.add-btn:hover{background:var(--navy2)}
+.empty{
+  background:white;
+  border-radius:10px;
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+  grid-column:1/-1;
+}
+.features{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.feature{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+}
+.feature .symbol{font-size:27px}
+.feature h3{font-size:15px;color:var(--navy)}
+.feature p{font-size:12px;color:var(--muted);line-height:1.6}
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+  margin-top:20px;
+}
+.panel h2{margin-top:0;color:var(--navy)}
+.country-select{
+  width:100%;
+  max-width:350px;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:white;
+}
+.list-item{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+.remove-btn{
+  color:#c33;
+  background:transparent;
+  border:0;
+  font-size:12px;
+}
+footer{
+  background:var(--navy);
+  color:white;
+  padding:35px 20px;
+  margin-top:35px;
+}
+.footer-inner{max-width:1160px;margin:auto}
+footer p{font-size:12px;color:#c1ccdf;line-height:1.7}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:30;
+  background:#0009;
+  padding:20px;
+  align-items:center;
+  justify-content:center;
+}
+.modal.show{display:flex}
+.modal-box{
+  background:white;
+  width:100%;
+  max-width:450px;
+  max-height:90vh;
+  overflow:auto;
+  border-radius:14px;
+  padding:20px;
+}
+.modal-box img{
+  width:100%;
+  height:220px;
+  object-fit:contain;
+}
+.close-btn{
+  float:right;
+  border:0;
+  background:#edf0f5;
+  border-radius:50%;
+  width:32px;
+  height:32px;
+  font-size:19px;
+}
+@media(max-width:850px){
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .features{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .nav-links.open{
+    display:flex;
+    position:absolute;
+    top:58px;
+    left:0;
+    right:0;
+    background:var(--navy);
+    padding:18px;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .hero{padding:48px 18px}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product-image{height:145px}
+  .product-info{padding:10px}
+  .product-name{font-size:12px}
+  .features{grid-template-columns:1fr 1fr;gap:9px}
+  .feature{padding:13px}
+  .search-area button{padding:0 13px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">NovaCart <span>Global</span></div>
- <nav>
-  <a href="#home">Home</a>
-  <a href="#products">Products</a>
-  <a href="#services">Services</a>
-  <a href="#cart">Sourcing List (<span id="count">0</span>)</a>
- </nav>
+  <div class="nav">
+    <div class="logo">NovaCart <span>Global</span></div>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="#home" onclick="closeMenu()">Home</a>
+      <a href="#products" onclick="closeMenu()">Products</a>
+      <a href="#services" onclick="closeMenu()">Services</a>
+      <a href="#sourcing" onclick="closeMenu()">Sourcing List (<span id="count">0</span>)</a>
+    </nav>
+  </div>
 </header>
 
 <section class="hero" id="home">
- <h1>Source Products. Sell Worldwide.</h1>
- <p>Your global dropshipping sourcing marketplace.<br>
- Discover products from supplier partners.</p>
- <div class="search">
-  <input id="search" placeholder="Search CJ products...">
-  <button onclick="loadProducts()">Search</button>
- </div>
+  <div class="hero-inner">
+    <div class="eyebrow">Worldwide Shopping Made Simple</div>
+    <h1>Discover Products.<br>Think Beyond Borders.</h1>
+    <p>Explore products from supplier partners and build your worldwide sourcing collection with NovaCart Global.</p>
+    <div class="hero-actions">
+      <a href="#products"><button class="btn btn-gold">Explore Products</button></a>
+      <a href="#services"><button class="btn btn-outline">Our Services</button></a>
+    </div>
+  </div>
 </section>
 
-<main class="container">
- <section id="products">
-<div class="categories">
-  <button onclick="filterCategory('all')">All</button>
-  <button onclick="filterCategory('women')">Women's Fashion</button>
-  <button onclick="filterCategory('men')">Men's Fashion</button>
-  <button onclick="filterCategory('electronics')">Electronics</button>
-  <button onclick="filterCategory('home')">Home & Living</button>
-  <button onclick="filterCategory('beauty')">Beauty</button>
-</div>
-  <h2>Explore Live Products</h2>
-  <p class="small">Product listings are retrieved from CJdropshipping.</p>
-  <div class="notice">
-   Supplier prices and inventory are displayed as returned by CJ.
-   Shipping costs and destination eligibility must be checked separately.
+<main>
+<section class="container" id="products">
+  <div class="section-heading">
+    <div>
+      <h2>Explore Products</h2>
+      <div class="muted">Discover products from our supplier marketplace.</div>
+    </div>
   </div>
-  <p id="status" class="small">Loading supplier products...</p>
-  <div class="products" id="products-grid"></div>
- </section>
 
- <section id="services">
-  <h2 style="margin-top:40px">Built for Global Dropshipping</h2>
+  <div class="search-area">
+    <input id="search" type="search" placeholder="Search products, e.g. shoes, watches..." onkeydown="if(event.key==='Enter')loadProducts()">
+    <button onclick="loadProducts()">Search</button>
+  </div>
+
+  <div class="categories">
+    <button class="category active" onclick="chooseCategory('All',this)">All</button>
+    <button class="category" onclick="chooseCategory('Women',this)">Women's Fashion</button>
+    <button class="category" onclick="chooseCategory('Men',this)">Men's Fashion</button>
+    <button class="category" onclick="chooseCategory('Electronics',this)">Electronics</button>
+    <button class="category" onclick="chooseCategory('Home',this)">Home & Living</button>
+    <button class="category" onclick="chooseCategory('Beauty',this)">Beauty</button>
+  </div>
+
+  <div class="status" id="status">Connecting to supplier marketplace...</div>
+  <div class="product-grid" id="products-grid"></div>
+</section>
+
+<section class="container" id="services">
+  <div class="section-heading">
+    <div>
+      <h2>Built for Global Shopping</h2>
+      <div class="muted">Tools and services for a growing worldwide marketplace.</div>
+    </div>
+  </div>
+
   <div class="features">
-   <div class="feature"><b>🌍 Worldwide Markets</b><p class="small">Explore international markets.</p></div>
-   <div class="feature"><b>📦 Product Sourcing</b><p class="small">Discover supplier products.</p></div>
-   <div class="feature"><b>🚚 Fulfillment</b><p class="small">Prepare for supplier fulfillment integration.</p></div>
-   <div class="feature"><b>🔒 Secure Platform</b><p class="small">Supplier credentials stay on the server.</p></div>
+    <div class="feature">
+      <div class="symbol">🌍</div>
+      <h3>Global Markets</h3>
+      <p>Explore products for customers in different markets.</p>
+    </div>
+    <div class="feature">
+      <div class="symbol">📦</div>
+      <h3>Product Sourcing</h3>
+      <p>Collect supplier products in your sourcing list.</p>
+    </div>
+    <div class="feature">
+      <div class="symbol">🚚</div>
+      <h3>Fulfillment</h3>
+      <p>Prepare for supplier fulfillment integration.</p>
+    </div>
+    <div class="feature">
+      <div class="symbol">🔒</div>
+      <h3>Secure Platform</h3>
+      <p>Supplier credentials remain on the server.</p>
+    </div>
   </div>
- </section>
 
- <section class="panel">
-  <h2>Check Your Market</h2>
-  <p class="small">Choose a destination for a future shipping check.</p>
-  <select id="country">
-   <option value="">Choose destination country</option>
-   <option value="GH">Ghana</option>
-   <option value="US">United States</option>
-   <option value="GB">United Kingdom</option>
-   <option value="CA">Canada</option>
-   <option value="AU">Australia</option>
-   <option value="NG">Nigeria</option>
-   <option value="ZA">South Africa</option>
-  </select>
-  <p id="country-message" class="small">Shipping availability is not yet connected.</p>
- </section>
+  <div class="panel">
+    <h2>Choose Your Market</h2>
+    <p class="muted">Select a destination for future shipping checks.</p>
+    <select class="country-select" id="country" onchange="updateCountry()">
+      <option value="GH">Ghana</option>
+      <option value="US">United States</option>
+      <option value="GB">United Kingdom</option>
+      <option value="CA">Canada</option>
+      <option value="AU">Australia</option>
+      <option value="NG">Nigeria</option>
+      <option value="ZA">South Africa</option>
+    </select>
+    <p class="muted" id="country-message">Shipping availability is not yet connected.</p>
+  </div>
+</section>
 
- <section class="panel" id="cart">
-  <h2>Your Sourcing List</h2>
-  <div id="cart-items" class="small">Your list is empty.</div>
-  <p class="small">This list does not place supplier orders or collect payments.</p>
- </section>
+<section class="container" id="sourcing">
+  <div class="panel">
+    <h2>Your Sourcing List (<span id="list-count">0</span>)</h2>
+    <p class="muted">Your selected supplier products are saved on this device.</p>
+    <div id="cart-items"></div>
+    <p class="muted">This list does not place supplier orders or collect payments.</p>
+  </div>
+</section>
 </main>
 
 <footer>
- <div class="logo">NovaCart <span>Global</span></div>
- <p>Worldwide Shopping Made Simple.</p>
- <p>Product sourcing • Global markets • Supplier fulfillment</p>
- <p>© 2026 NovaCart Global</p>
+  <div class="footer-inner">
+    <div class="logo">NovaCart <span>Global</span></div>
+    <p>Worldwide Shopping Made Simple.</p>
+    <p>Product sourcing • Global markets • Supplier fulfillment</p>
+    <p>© 2026 NovaCart Global. All rights reserved.</p>
+  </div>
 </footer>
+
+<div class="modal" id="product-modal" onclick="if(event.target===this)closeProduct()">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeProduct()">×</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
 
 <script>
 let liveProducts = [];
 let sourcingList = JSON.parse(
- localStorage.getItem("novacartSourcingList") || "[]"
+  localStorage.getItem("novacartSourcingList") || "[]"
 );
+let selectedCategory = "All";
+let requestNumber = 0;
+
+function toggleMenu(){
+  document.getElementById("nav-links").classList.toggle("open");
+}
+function closeMenu(){
+  document.getElementById("nav-links").classList.remove("open");
+}
+
+function updateCountry(){
+  const country = document.getElementById("country");
+  document.getElementById("country-message").textContent =
+    "Selected destination: " +
+    country.options[country.selectedIndex].text +
+    ". Shipping availability is not yet connected.";
+}
+
+function money(value){
+  if(value === undefined || value === null || value === "") return "Price unavailable";
+  return String(value);
+}
+
+function productName(product){
+  return product.nameEn || product.productName || product.name || "Unnamed product";
+}
+
+function productImage(product){
+  return product.bigImage || product.productImage || product.image || "";
+}
+
+function productPrice(product){
+  return product.sellPrice || product.productPrice ||
+         product.price || product.priceRange || "See supplier";
+}
+
+function productStock(product){
+  return product.warehouseInventoryNum ??
+         product.stock ?? "Not provided";
+}
+
+function safeText(value){
+  return String(value ?? "").replace(/[&<>"']/g, function(char){
+    return {
+      "&":"&amp;","<":"&lt;",">":"&gt;",
+      '"':"&quot;","'":"&#39;"
+    }[char];
+  });
+}
+
+function matchesCategory(product){
+  if(selectedCategory === "All") return true;
+
+  const name = productName(product).toLowerCase();
+
+  const keywords = {
+    Women:["women","woman","lady","ladies","girl"],
+    Men:["men","man's","mens","male"],
+    Electronics:["phone","electronic","watch","charger","computer","headphone"],
+    Home:["home","pillow","flowerpot","decoration","kitchen","clock"],
+    Beauty:["beauty","makeup","cosmetic","skin","lipstick"]
+  };
+
+  return (keywords[selectedCategory] || []).some(word => name.includes(word));
+}
+
+function renderProducts(){
+  const grid = document.getElementById("products-grid");
+  grid.innerHTML = "";
+
+  const products = liveProducts.filter(matchesCategory);
+
+  if(!products.length){
+    grid.innerHTML = '<div class="empty">No matching products found. Try another search or category.</div>';
+    return;
+  }
+
+  products.forEach(product => {
+    const index = liveProducts.indexOf(product);
+    const card = document.createElement("article");
+    card.className = "product";
+
+    const image = productImage(product);
+    const name = productName(product);
+    const price = productPrice(product);
+
+    card.innerHTML = `
+      <img class="product-image"
+        src="${safeText(image)}"
+        alt="${safeText(name)}"
+        onerror="this.style.display='none'">
+      <div class="product-info">
+        <div class="product-name">${safeText(name)}</div>
+        <div class="price">Supplier price: ${safeText(money(price))}</div>
+        <div class="stock">Warehouse inventory: ${safeText(productStock(product))}</div>
+        <button class="add-btn">Add to sourcing list</button>
+      </div>
+    `;
+
+    card.querySelector(".product-image").addEventListener("click", () => showProductDetails(index));
+    card.querySelector(".product-name").addEventListener("click", () => showProductDetails(index));
+    card.querySelector(".add-btn").addEventListener("click", event => {
+      addToList(index);
+      event.target.textContent = "Added ✓";
+    });
+
+    grid.appendChild(card);
+  });
+}
 
 async function loadProducts(){
- const status = document.getElementById("status");
- const grid = document.getElementById("products-grid");
- const keyword =
-grid.innerHTML = ""; document.getElementById("search").value.trim();
+  const status = document.getElementById("status");
+  const grid = document.getElementById("products-grid");
+  const keyword = document.getElementById("search").value.trim();
 
- status.textContent = "Loading CJ products...";
- grid.replaceChildren();
+  grid.innerHTML = "";
+  status.textContent = "Loading supplier products...";
 
- try{
-  const url = "/api/cj" +
-   (keyword ? "?keyword=" + encodeURIComponent(keyword) : "");
+  const thisRequest = ++requestNumber;
 
-  const response = await fetch(url, {
-  method: "GET",
-  cache: "no-store"
-});
-  const result = await response.json();
+  try{
+    const url = "/api/cj" +
+      (keyword ? "?keyword=" + encodeURIComponent(keyword) : "");
 
-  if(!response.ok || !result.success){
-   throw new Error("CJ product service unavailable");
+    const response = await fetch(url,{
+      method:"GET",
+      cache:"no-store"
+    });
+
+    const result = await response.json();
+
+    if(thisRequest !== requestNumber) return;
+
+    if(!response.ok || !result.success){
+      throw new Error(result.error || "Could not load products.");
+    }
+
+    const groups = result.products.content || [];
+    liveProducts = groups.flatMap(group => group.productList || []);
+
+    renderProducts();
+
+    status.textContent = liveProducts.length +
+      " live supplier products loaded.";
+  }catch(error){
+    if(thisRequest !== requestNumber) return;
+    status.textContent = "Unable to load products. Please try again.";
+    grid.innerHTML = '<div class="empty">Supplier connection failed. Please try again later.</div>';
   }
-
-  const groups = result.products.content || [];
-  liveProducts = groups.flatMap(group => group.productList || []);
-
-  if(!liveProducts.length){
-   status.textContent = "No matching products found.";
-   return;
-  }
-
-  status.textContent = liveProducts.length + " live supplier products loaded.";
-
-  liveProducts.forEach((product,index)=>{
-   const card = document.createElement("article");
-   card.className = "product";
-
-   if(product.bigImage){
-    const image = document.createElement("img");
-    image.src = product.bigImage;
-image.style.width = "100%";
-image.style.height = "220px";
-image.style.objectFit = "contain";
-image.style.background = "#ffffff";
-image.style.borderRadius = "12px";
-    image.alt = product.nameEn || "CJ product";
-image.style.cursor = "pointer";
-image.addEventListener("click", () => showProductDetails(index));
-    image.loading = "lazy";
-    card.appendChild(image);
-   }
-
-   const name = document.createElement("h3");
-  name.textContent = product.nameEn || "Unnamed product";
-name.style.cursor = "pointer";
-name.title = "Tap to view product details";
-name.addEventListener("click", () => showProductDetails(index));
-   card.appendChild(name);
-
-   const price = document.createElement("div");
-   price.className = "price";
-   price.textContent = "Supplier price: " +
-    (product.sellPrice ?? "Unavailable");
-   card.appendChild(price);
-
-   const stock = document.createElement("p");
-   stock.textContent = "Warehouse inventory: " +
-    (product.warehouseInventoryNum ?? "Unavailable");
-   card.appendChild(stock);
-
-   const button = document.createElement("button");
-   button.textContent = "Add to sourcing list";
-button.addEventListener("click", () => {
-  addToList(index);
-  button.textContent = "Added ✓";
-});
-   button.addEventListener("click",()=>addToList(index));
-   card.appendChild(button);
-
-   grid.appendChild(card);
-  });
-
- 
- }catch(error){
-  status.textContent = "Loading error: " + error.message;
-  console.error("NovaCart error:", error);
- }
 }
 
-function filterCategory(category){
-  const cards = document.getElementById("products-grid").children;
+function chooseCategory(category,button){
+  selectedCategory = category;
 
-  Array.from(cards).forEach((card,index)=>{
-    const name = (liveProducts[index]?.nameEn || "").toLowerCase();
-
-    let show = category === "all";
-
-    if(category === "women")
-      show = name.includes("women") || name.includes("woman");
-
-    if(category === "men")
-      show = name.includes("men") || name.includes("male");
-
-    if(category === "electronics")
-      show = /phone|watch|camera|electronic|charger|headphone/.test(name);
-
-    if(category === "home")
-      show = /home|kitchen|plate|decor|furniture|storage/.test(name);
-
-    if(category === "beauty")
-      show = /beauty|makeup|skin|cosmetic|hair|lipstick/.test(name);
-
-    card.style.display = show ? "" : "none";
+  document.querySelectorAll(".category").forEach(item => {
+    item.classList.remove("active");
   });
+
+  button.classList.add("active");
+  renderProducts();
 }
+
 function showProductDetails(index){
   const product = liveProducts[index];
-  if(!product)return;
+  if(!product) return;
 
-  alert(
-    "PRODUCT DETAILS\n\n" +
-    "Name: " + (product.nameEn || "Unavailable") + "\n\n" +
-    "Supplier price: " + (product.sellPrice ?? "Unavailable") + "\n\n" +
-    "Warehouse inventory: " +
-    (product.warehouseInventoryNum ?? "Unavailable") + "\n\n" +
-    "Product ID: " + (product.id || "Unavailable")
-  );
+  const image = productImage(product);
+  const name = productName(product);
+
+  document.getElementById("modal-content").innerHTML = `
+    ${image ? `<img src="${safeText(image)}" alt="${safeText(name)}">` : ""}
+    <h2>${safeText(name)}</h2>
+    <p><strong>Supplier price:</strong> ${safeText(money(productPrice(product)))}</p>
+    <p><strong>Warehouse inventory:</strong> ${safeText(productStock(product))}</p>
+    <p class="muted">Supplier product ID: ${safeText(product.pid || product.id || "Not provided")}</p>
+    <button class="btn btn-gold" onclick="addToList(${index});closeProduct()">Add to sourcing list</button>
+  `;
+
+  document.getElementById("product-modal").classList.add("show");
 }
-function addToList(index){
- const product = liveProducts[index];
- if(!product)return;
 
- sourcingList.push(product);
- updateList();
+function closeProduct(){
+  document.getElementById("product-modal").classList.remove("show");
+}
+
+function addToList(index){
+  const product = liveProducts[index];
+  if(!product) return;
+
+  sourcingList.push(product);
+  updateList();
 }
 
 function removeFromList(index){
- sourcingList.splice(index,1);
- updateList();
+  sourcingList.splice(index,1);
+  updateList();
 }
 
-function updateList(){ localStorage.setItem(
-  "novacartSourcingList",
-  JSON.stringify(sourcingList)
- );
- document.getElementById("count").textContent = sourcingList.length;
- const area = document.getElementById("cart-items");
- area.replaceChildren();
+function updateList(){
+  localStorage.setItem(
+    "novacartSourcingList",
+    JSON.stringify(sourcingList)
+  );
 
- if(!sourcingList.length){
-  area.textContent = "Your list is empty.";
-  return;
- }
+  document.getElementById("count").textContent = sourcingList.length;
+  document.getElementById("list-count").textContent = sourcingList.length;
 
- sourcingList.forEach((product,index)=>{
-  const row = document.createElement("p");
-  row.textContent = (product.nameEn || "Product") + " — " +
-   (product.sellPrice ?? "Price unavailable") + " ";
+  const area = document.getElementById("cart-items");
+  area.innerHTML = "";
 
-  const remove = document.createElement("button");
-  remove.textContent = "Remove";
-  remove.addEventListener("click",()=>removeFromList(index));
-  row.appendChild(remove);
-  area.appendChild(row);
- });
+  if(!sourcingList.length){
+    area.innerHTML = '<p class="muted">Your sourcing list is empty.</p>';
+    return;
+  }
+
+  sourcingList.forEach((product,index) => {
+    const item = document.createElement("div");
+    item.className = "list-item";
+
+    item.innerHTML = `
+      <div>
+        <strong>${safeText(productName(product))}</strong>
+        <div class="muted">${safeText(money(productPrice(product)))}</div>
+      </div>
+      <button class="remove-btn">Remove</button>
+    `;
+
+    item.querySelector("button").addEventListener("click", () => removeFromList(index));
+    area.appendChild(item);
+  });
 }
 
-document.getElementById("country").addEventListener("change",function(){
- document.getElementById("country-message").textContent =
-  this.value
-  ? "Selected destination: " + this.options[this.selectedIndex].text +
-    ". Live shipping eligibility is not connected yet."
-  : "Shipping availability is not yet connected.";
-});
-
-document.getElementById("search").addEventListener("keydown",function(event){
- if(event.key === "Enter")loadProducts();
-});
-
-loadProducts();
 updateList();
+loadProducts();
 </script>
 
 </body>
