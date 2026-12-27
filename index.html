@@ -182,10 +182,13 @@ async function loadProducts(){
    grid.appendChild(card);
   });
 
+ 
  }catch(error){
-  status.textContent = "Unable to load products. Please try again.";
+  status.textContent = "Loading error: " + error.message;
+  console.error("NovaCart error:", error);
  }
 }
+
 
 function addToList(index){
  const product = liveProducts[index];
