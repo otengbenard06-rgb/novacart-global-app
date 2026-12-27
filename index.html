@@ -171,6 +171,8 @@ image.style.objectFit = "contain";
 image.style.background = "#ffffff";
 image.style.borderRadius = "12px";
     image.alt = product.nameEn || "CJ product";
+image.style.cursor = "pointer";
+image.addEventListener("click", () => showProductDetails(index));
     image.loading = "lazy";
     card.appendChild(image);
    }
