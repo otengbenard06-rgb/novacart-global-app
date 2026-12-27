@@ -124,7 +124,9 @@ footer p{font-size:13px}
 
 <script>
 let liveProducts = [];
-let sourcingList = [];
+let sourcingList = JSON.parse(
+ localStorage.getItem("novacartSourcingList") || "[]"
+);
 
 async function loadProducts(){
  const status = document.getElementById("status");
@@ -266,7 +268,10 @@ function removeFromList(index){
  updateList();
 }
 
-function updateList(){
+function updateList(){ localStorage.setItem(
+  "novacartSourcingList",
+  JSON.stringify(sourcingList)
+ );
  document.getElementById("count").textContent = sourcingList.length;
  const area = document.getElementById("cart-items");
  area.replaceChildren();
@@ -302,6 +307,7 @@ document.getElementById("search").addEventListener("keydown",function(event){
 });
 
 loadProducts();
+updateList();
 </script>
 
 </body>
