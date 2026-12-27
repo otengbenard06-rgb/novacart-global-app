@@ -64,6 +64,14 @@ footer p{font-size:13px}
 
 <main class="container">
  <section id="products">
+<div class="categories">
+  <button onclick="filterCategory('all')">All</button>
+  <button onclick="filterCategory('women')">Women's Fashion</button>
+  <button onclick="filterCategory('men')">Men's Fashion</button>
+  <button onclick="filterCategory('electronics')">Electronics</button>
+  <button onclick="filterCategory('home')">Home & Living</button>
+  <button onclick="filterCategory('beauty')">Beauty</button>
+</div>
   <h2>Explore Live Products</h2>
   <p class="small">Product listings are retrieved from CJdropshipping.</p>
   <div class="notice">
@@ -192,7 +200,32 @@ async function loadProducts(){
  }
 }
 
+function filterCategory(category){
+  const cards = document.getElementById("products-grid").children;
 
+  Array.from(cards).forEach((card,index)=>{
+    const name = (liveProducts[index]?.nameEn || "").toLowerCase();
+
+    let show = category === "all";
+
+    if(category === "women")
+      show = name.includes("women") || name.includes("woman");
+
+    if(category === "men")
+      show = name.includes("men") || name.includes("male");
+
+    if(category === "electronics")
+      show = /phone|watch|camera|electronic|charger|headphone/.test(name);
+
+    if(category === "home")
+      show = /home|kitchen|plate|decor|furniture|storage/.test(name);
+
+    if(category === "beauty")
+      show = /beauty|makeup|skin|cosmetic|hair|lipstick/.test(name);
+
+    card.style.display = show ? "" : "none";
+  });
+}
 function addToList(index){
  const product = liveProducts[index];
  if(!product)return;
