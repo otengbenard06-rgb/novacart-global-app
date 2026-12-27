@@ -165,6 +165,11 @@ async function loadProducts(){
    if(product.bigImage){
     const image = document.createElement("img");
     image.src = product.bigImage;
+image.style.width = "100%";
+image.style.height = "220px";
+image.style.objectFit = "contain";
+image.style.background = "#ffffff";
+image.style.borderRadius = "12px";
     image.alt = product.nameEn || "CJ product";
     image.loading = "lazy";
     card.appendChild(image);
