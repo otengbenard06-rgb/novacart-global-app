@@ -171,7 +171,10 @@ async function loadProducts(){
    }
 
    const name = document.createElement("h3");
-   name.textContent = product.nameEn || "Unnamed product";
+  
+name.style.cursor = "pointer";
+name.title = "Tap to view product details";
+name.addEventListener("click", () => showProductDetails(index));
    card.appendChild(name);
 
    const price = document.createElement("div");
@@ -225,6 +228,19 @@ function filterCategory(category){
 
     card.style.display = show ? "" : "none";
   });
+}
+function showProductDetails(index){
+  const product = liveProducts[index];
+  if(!product)return;
+
+  alert(
+    "PRODUCT DETAILS\n\n" +
+    "Name: " + (product.nameEn || "Unavailable") + "\n\n" +
+    "Supplier price: " + (product.sellPrice ?? "Unavailable") + "\n\n" +
+    "Warehouse inventory: " +
+    (product.warehouseInventoryNum ?? "Unavailable") + "\n\n" +
+    "Product ID: " + (product.id || "Unavailable")
+  );
 }
 function addToList(index){
  const product = liveProducts[index];
