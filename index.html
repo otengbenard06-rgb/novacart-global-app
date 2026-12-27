@@ -178,7 +178,7 @@ image.addEventListener("click", () => showProductDetails(index));
    }
 
    const name = document.createElement("h3");
-  
+  name.textContent = product.nameEn || "Unnamed product";
 name.style.cursor = "pointer";
 name.title = "Tap to view product details";
 name.addEventListener("click", () => showProductDetails(index));
@@ -197,6 +197,10 @@ name.addEventListener("click", () => showProductDetails(index));
 
    const button = document.createElement("button");
    button.textContent = "Add to sourcing list";
+button.addEventListener("click", () => {
+  addToList(index);
+  button.textContent = "Added ✓";
+});
    button.addEventListener("click",()=>addToList(index));
    card.appendChild(button);
 
